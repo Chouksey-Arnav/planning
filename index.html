@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Plan + Projects — AI Founder Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080B14;
+  --surface: #0D1117;
+  --surface2: #161B25;
+  --surface3: #1F2937;
+  --border: #1A2236;
+  --border2: #2D3748;
+  --gold: #FBBF24;
+  --gold-muted: #78350F;
+  --gold-glow: rgba(251,191,36,0.12);
+  --indigo: #818CF8;
+  --indigo-muted: #312E81;
+  --indigo-glow: rgba(129,140,248,0.12);
+  --green: #34D399;
+  --green-muted: #064E3B;
+  --green-glow: rgba(52,211,153,0.12);
+  --red: #F87171;
+  --red-muted: #7F1D1D;
+  --text: #F9FAFB;
+  --text2: #CBD5E1;
+  --muted: #94A3B8;
+  --muted2: #64748B;
+  --mono: 'JetBrains Mono', monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  font-size:14px;
+  line-height:1.75;
+  max-width:960px;
+  margin:0 auto;
+  padding:0 24px 80px;
+}
+@media print{body{max-width:100%;padding:0 0 40px}.no-print{display:none!important}}
+
+/* TOP BAR */
+.top-bar{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);margin-bottom:52px}
+.top-label{font-family:var(--mono);font-size:10px;color:var(--muted2);letter-spacing:.08em}
+.print-btn{font-family:var(--mono);font-size:10px;padding:6px 14px;background:var(--gold);color:#000;border:none;cursor:pointer;letter-spacing:.06em;font-weight:600}
+.print-btn:hover{background:#F59E0B}
+
+/* HERO */
+.hero{margin-bottom:64px;padding-bottom:48px;border-bottom:1px solid var(--border)}
+.hero-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.hero-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(40px,6vw,72px);font-weight:700;line-height:1.05;letter-spacing:-.03em;margin-bottom:20px}
+.hero-title .dim{color:var(--muted2)}
+.hero-title .accent{color:var(--gold)}
+.hero-sub{font-size:15px;color:var(--muted);max-width:620px;line-height:1.8;margin-bottom:32px}
+
+/* PHASE PROGRESS (signature element) */
+.phase-track{display:flex;gap:0;margin-bottom:24px;background:var(--surface);border:1px solid var(--border);overflow:hidden}
+.phase-pip{flex:1;padding:10px 6px;text-align:center;border-right:1px solid var(--border);position:relative;transition:background .2s}
+.phase-pip:last-child{border-right:none}
+.phase-pip.done{background:var(--green-glow)}
+.phase-pip.active{background:var(--gold-glow)}
+.phase-pip.future{background:transparent}
+.pip-num{font-family:var(--mono);font-size:9px;color:var(--muted2);margin-bottom:3px}
+.pip-label{font-size:9px;font-weight:600;line-height:1.3}
+.pip-label.done{color:var(--green)}
+.pip-label.active{color:var(--gold)}
+.pip-label.future{color:var(--muted2)}
+.pip-dot{width:6px;height:6px;border-radius:50%;margin:4px auto 0}
+.pip-dot.done{background:var(--green)}
+.pip-dot.active{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.pip-dot.future{background:var(--border2)}
+@media(max-width:600px){.pip-label{display:none}}
+
+.hero-tags{display:flex;flex-wrap:wrap;gap:6px}
+.htag{font-family:var(--mono);font-size:10px;padding:3px 10px;border:1px solid var(--border2);color:var(--muted);letter-spacing:.04em}
+.htag.hot{border-color:var(--gold-muted);color:var(--gold)}
+.htag.tech{border-color:var(--indigo-muted);color:var(--indigo)}
+
+/* SECTION */
+.section{margin-bottom:72px}
+.section-eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.section-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,3vw,34px);font-weight:700;letter-spacing:-.02em;margin-bottom:6px;padding-bottom:14px;border-bottom:1px solid var(--border2)}
+.section-desc{font-size:13.5px;color:var(--muted);max-width:700px;line-height:1.8;margin-bottom:28px}
+
+/* CALLOUTS */
+.callout{padding:14px 18px;margin-bottom:20px;border-left:3px solid;font-size:13px;line-height:1.7}
+.callout.gold{background:var(--gold-glow);border-color:var(--gold);color:#FDE68A}
+.callout.green{background:var(--green-glow);border-color:var(--green);color:#A7F3D0}
+.callout.indigo{background:var(--indigo-glow);border-color:var(--indigo);color:#C7D2FE}
+.callout.red{background:rgba(248,113,113,.1);border-color:var(--red);color:#FCA5A5}
+.callout strong{color:inherit;font-weight:600}
+
+/* 4-YEAR ROADMAP */
+.year-grid{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:24px}
+.year-row{background:var(--surface);display:grid;grid-template-columns:110px 1fr}
+@media(max-width:560px){.year-row{grid-template-columns:1fr}}
+.yr-label{padding:20px 16px;border-right:1px solid var(--border);background:var(--surface2);display:flex;flex-direction:column;justify-content:flex-start;gap:4px}
+.yr-num{font-family:var(--mono);font-size:9px;color:var(--muted2);letter-spacing:.1em}
+.yr-year{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:var(--text)}
+.yr-theme{font-family:var(--mono);font-size:9px;color:var(--gold);letter-spacing:.06em;margin-top:4px;text-transform:uppercase}
+.yr-content{padding:20px 22px}
+.yr-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}
+@media(max-width:500px){.yr-cols{grid-template-columns:1fr}}
+.yr-col-title{font-family:var(--mono);font-size:9px;color:var(--muted2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.yr-items{list-style:none;display:flex;flex-direction:column;gap:4px}
+.yr-items li{font-size:12.5px;color:var(--text2);padding-left:12px;position:relative;line-height:1.55}
+.yr-items li::before{content:'›';position:absolute;left:0;color:var(--gold)}
+.yr-items li.green::before{color:var(--green)}
+.yr-items li.indigo::before{color:var(--indigo)}
+
+/* SKILLS TABLE */
+.skills-table{width:100%;border-collapse:collapse;border:1px solid var(--border);margin-bottom:24px}
+.skills-table th{background:var(--surface2);padding:10px 14px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);text-align:left;border-bottom:1px solid var(--border)}
+.skills-table td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
+.skills-table tr:last-child td{border-bottom:none}
+.skills-table tr:hover td{background:var(--surface2)}
+.skill-name{font-weight:600;color:var(--text);margin-bottom:2px}
+.skill-sub{font-size:11px;color:var(--muted2)}
+.salary-bar-wrap{display:flex;align-items:center;gap:10px}
+.salary-bar{height:4px;border-radius:2px;min-width:40px}
+.salary-val{font-family:var(--mono);font-size:11px;font-weight:500;white-space:nowrap}
+.salary-val.tier1{color:var(--gold)}
+.salary-val.tier2{color:var(--green)}
+.salary-val.tier3{color:var(--indigo)}
+.yr-tag{font-family:var(--mono);font-size:9px;padding:2px 7px;border:1px solid;letter-spacing:.05em}
+.yr-tag.now{border-color:var(--green-muted);color:var(--green)}
+.yr-tag.mid{border-color:var(--indigo-muted);color:var(--indigo)}
+.yr-tag.later{border-color:var(--muted2);color:var(--muted2)}
+
+/* READING LIST */
+.book-stack{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:24px}
+.book-row{background:var(--surface);padding:14px 20px;display:grid;grid-template-columns:32px 1fr 80px;gap:12px;align-items:start}
+.book-n{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--border2);line-height:1}
+.book-title{font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:1px}
+.book-auth{font-size:11px;color:var(--muted2);margin-bottom:4px}
+.book-why{font-size:12px;color:var(--muted);line-height:1.55}
+.when-badge{font-family:var(--mono);font-size:9px;padding:3px 7px;border:1px solid;letter-spacing:.05em;text-align:center;line-height:1.4}
+.when-badge.now{border-color:var(--gold-muted);color:var(--gold);background:var(--gold-glow)}
+.when-badge.fall{border-color:var(--indigo-muted);color:var(--indigo)}
+.when-badge.soph{border-color:var(--muted2);color:var(--muted2)}
+.when-badge.free{border-color:var(--green-muted);color:var(--green)}
+
+/* COLLEGE */
+.col-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:24px}
+@media(max-width:560px){.col-grid{grid-template-columns:1fr}}
+.col-card{background:var(--surface);padding:20px 22px}
+.col-card-label{font-family:var(--mono);font-size:9px;color:var(--muted2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.col-card-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:8px}
+.col-card-body{font-size:12.5px;color:var(--muted);line-height:1.65}
+.col-tip{margin-top:10px;padding:8px 12px;background:var(--gold-glow);border-left:2px solid var(--gold);font-size:11.5px;color:#FDE68A}
+.col-schools{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:24px}
+.school-row{background:var(--surface);padding:14px 20px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.school-name{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
+.school-detail{font-size:12px;color:var(--muted)}
+.tier-badge{font-family:var(--mono);font-size:9px;padding:3px 9px;border:1px solid;letter-spacing:.05em;white-space:nowrap}
+.tier-badge.reach{border-color:var(--red-muted);color:var(--red)}
+.tier-badge.target{border-color:var(--gold-muted);color:var(--gold)}
+.tier-badge.likely{border-color:var(--green-muted);color:var(--green)}
+
+/* VISION TIMELINE */
+.vision-line{position:relative;padding-left:40px;margin-bottom:24px}
+.vision-line::before{content:'';position:absolute;left:10px;top:8px;bottom:0;width:1px;background:linear-gradient(to bottom,var(--gold),var(--indigo),var(--green))}
+.vl-item{position:relative;margin-bottom:32px}
+.vl-dot{position:absolute;left:-36px;top:6px;width:10px;height:10px;border-radius:50%;border:2px solid var(--bg)}
+.vl-dot.gold{background:var(--gold)}
+.vl-dot.indigo{background:var(--indigo)}
+.vl-dot.green{background:var(--green)}
+.vl-age{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:var(--text);margin-bottom:2px}
+.vl-phase{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);margin-bottom:6px}
+.vl-body{font-size:13px;color:var(--text2);line-height:1.7}
+.vl-body strong{color:var(--gold)}
+
+/* ═══════════════════════════════════ */
+/* PROJECT CARDS */
+/* ═══════════════════════════════════ */
+.project-list{display:flex;flex-direction:column;gap:2px;background:var(--border);margin-bottom:24px}
+.project-card{background:var(--surface);border-left:3px solid transparent}
+.project-card.p1{border-color:var(--gold)}
+.project-card.p2{border-color:var(--green)}
+.project-card.p3{border-color:var(--indigo)}
+.project-card.p4{border-color:#FB923C}
+.project-card.p5{border-color:#F472B6}
+.project-inner{padding:28px 28px 24px}
+.p-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.p-title-block{}
+.p-num{font-family:var(--mono);font-size:9px;color:var(--muted2);letter-spacing:.1em;margin-bottom:4px}
+.p-name{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:4px}
+.p-tagline{font-size:13px;color:var(--muted);font-style:italic}
+.p-badges{display:flex;flex-wrap:wrap;gap:5px;align-self:flex-start}
+.p-badge{font-family:var(--mono);font-size:9px;padding:3px 8px;border:1px solid;letter-spacing:.04em;white-space:nowrap}
+.p-badge.cac{border-color:var(--gold-muted);color:var(--gold);background:var(--gold-glow)}
+.p-badge.github{border-color:var(--indigo-muted);color:var(--indigo);background:var(--indigo-glow)}
+.p-badge.impact{border-color:var(--green-muted);color:var(--green);background:var(--green-glow)}
+.p-badge.story{border-color:#7C3AED;color:#C4B5FD;background:rgba(124,58,237,.1)}
+
+.p-section-title{font-family:var(--mono);font-size:9px;color:var(--muted2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;margin-top:16px}
+.p-body{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:4px}
+.p-body strong{color:var(--text);font-weight:600}
+
+/* Phase progression */
+.phase-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:8px}
+@media(max-width:560px){.phase-grid{grid-template-columns:1fr 1fr}}
+.phase-cell{background:var(--surface2);padding:12px 14px}
+.phase-cell.ph-now{background:rgba(251,191,36,.06)}
+.pc-num{font-family:var(--mono);font-size:9px;color:var(--muted2);margin-bottom:3px}
+.pc-title{font-size:11px;font-weight:600;margin-bottom:4px}
+.pc-title.now{color:var(--gold)}
+.pc-title.summer{color:var(--green)}
+.pc-title.soph{color:var(--indigo)}
+.pc-title.junior{color:#FB923C}
+.pc-body{font-size:11px;color:var(--muted);line-height:1.55}
+.pc-when{font-family:var(--mono);font-size:9px;color:var(--muted2);margin-top:4px}
+
+/* Github structure */
+.gh-tree{background:var(--surface2);border:1px solid var(--border);padding:12px 16px;font-family:var(--mono);font-size:11px;color:var(--text2);line-height:1.8;margin-top:8px}
+.gh-tree .dir{color:var(--indigo)}
+.gh-tree .file{color:var(--muted)}
+.gh-tree .comment{color:var(--muted2)}
+
+/* Bottom row of each project */
+.p-bottom{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+@media(max-width:560px){.p-bottom{grid-template-columns:1fr}}
+.pb-cell-label{font-family:var(--mono);font-size:9px;color:var(--muted2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.pb-cell-val{font-size:12.5px;color:var(--text2);line-height:1.6}
+.pb-cell-val.gold{color:var(--gold)}
+.pb-cell-val.green{color:var(--green)}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:24px}
+@media(max-width:560px){.two-col{grid-template-columns:1fr}}
+.tc-cell{background:var(--surface);padding:20px 22px}
+.tc-label{font-family:var(--mono);font-size:9px;color:var(--muted2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.tc-body{font-size:13px;color:var(--text2);line-height:1.7}
+.tc-body li{margin-left:14px;margin-bottom:3px;font-size:12.5px;color:var(--text2)}
+.tc-body li strong{color:var(--text)}
+
+/* GAPS ANALYSIS */
+.gap-list{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:24px}
+.gap-row{background:var(--surface);padding:14px 20px;display:grid;grid-template-columns:120px 1fr;gap:16px}
+@media(max-width:500px){.gap-row{grid-template-columns:1fr}}
+.gap-label{font-family:var(--mono);font-size:9px;letter-spacing:.07em;padding:3px 8px;border:1px solid;align-self:start}
+.gap-label.strong{border-color:var(--green-muted);color:var(--green)}
+.gap-label.gap{border-color:var(--red-muted);color:var(--red)}
+.gap-label.watch{border-color:var(--gold-muted);color:var(--gold)}
+.gap-text{font-size:13px;color:var(--text2);line-height:1.65}
+.gap-text strong{color:var(--text);font-weight:600}
+
+/* PULL QUOTE */
+.pull{font-family:'Space Grotesk',sans-serif;font-size:clamp(17px,2.5vw,24px);font-weight:500;color:var(--muted);border-left:3px solid var(--gold);padding:12px 20px;margin:32px 0;line-height:1.45;font-style:italic}
+.pull em{color:var(--gold);font-style:italic}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border2);padding:24px 0;margin-top:48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ft-main{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;color:var(--text)}
+.ft-meta{font-family:var(--mono);font-size:10px;color:var(--muted2)}
+
+hr{border:none;border-top:1px solid var(--border);margin:48px 0}
+a{color:var(--indigo);text-decoration:none}
+a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<div class="top-bar no-print">
+  <span class="top-label">Deep Plan + Projects · Generated June 10, 2026 · Companion to Master Reference</span>
+  <button class="print-btn" onclick="window.print()">⎙ Print / Save PDF</button>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<div class="hero">
+  <div class="hero-eyebrow">Full Assessment · Missing Sections Restored · 5 Project Blueprints</div>
+  <h1 class="hero-title">
+    <span class="dim">The </span>Complete<br>
+    <span class="accent">Founder's</span> Dossier
+  </h1>
+  <p class="hero-sub">Everything your master reference didn't include: the 4-year high school plan, skills and salary map, complete reading list, college strategy, 20-year vision, and five detailed project blueprints built specifically around your strengths, your location, and your timeline.</p>
+
+  <!-- Phase Progress Arc -->
+  <div class="phase-track">
+    <div class="phase-pip done">
+      <div class="pip-num">PH 01</div>
+      <div class="pip-label done">Python<br>Basics</div>
+      <div class="pip-dot done"></div>
+    </div>
+    <div class="phase-pip active">
+      <div class="pip-num">PH 02</div>
+      <div class="pip-label active">Linear<br>Algebra ◀ YOU</div>
+      <div class="pip-dot active"></div>
+    </div>
+    <div class="phase-pip future">
+      <div class="pip-num">PH 03</div>
+      <div class="pip-label future">NumPy +<br>Pandas</div>
+      <div class="pip-dot future"></div>
+    </div>
+    <div class="phase-pip future">
+      <div class="pip-num">PH 04</div>
+      <div class="pip-label future">Classical<br>ML</div>
+      <div class="pip-dot future"></div>
+    </div>
+    <div class="phase-pip future">
+      <div class="pip-num">PH 05</div>
+      <div class="pip-label future">Deep<br>Learning</div>
+      <div class="pip-dot future"></div>
+    </div>
+    <div class="phase-pip future">
+      <div class="pip-num">PH 06</div>
+      <div class="pip-label future">LLMs +<br>MLOps</div>
+      <div class="pip-dot future"></div>
+    </div>
+  </div>
+
+  <div class="hero-tags">
+    <span class="htag hot">Class of 2028 · Apex, NC</span>
+    <span class="htag hot">Phase 2: Linear Algebra</span>
+    <span class="htag tech">Target: Georgia Tech · CMU · UIUC · Michigan · UT Austin</span>
+    <span class="htag">CAC Deadline: Oct 26, 2026</span>
+    <span class="htag">All 4 Strengths: Math · Code · Leadership · Writing</span>
+  </div>
+</div>
+
+<!-- ══════════ SECTION A: DEEP CURRENT STATUS ANALYSIS ══════════ -->
+<div class="section" id="analysis">
+  <div class="section-eyebrow">Deep Assessment</div>
+  <div class="section-title">Where You Actually Stand — Honest Analysis</div>
+  <p class="section-desc">Not just a profile summary. A real assessment of what's working, what's missing, and what nobody told you that changes everything.</p>
+
+  <div class="callout gold">
+    <strong>The honest summary:</strong> You are 3–4 years ahead of the typical incoming freshman interested in tech. The linear algebra work alone puts you ahead of most high school seniors. The combination of all four strength areas — math, code, leadership, writing — is genuinely rare and creates compounding returns that most technical people never get.
+  </div>
+
+  <div class="gap-list">
+    <div class="gap-row">
+      <div class="gap-label strong">STRENGTH</div>
+      <div class="gap-text"><strong>The four-quadrant advantage.</strong> Math + Code + Leadership + Writing. Most ML engineers are 2-quadrant people at best. Your writing and leadership mean you can pitch your own ideas, recruit teammates, and build communities — skills that matter enormously when starting a company and that no amount of ML training will give you if you don't have them.</div>
+    </div>
+    <div class="gap-row">
+      <div class="gap-label strong">STRENGTH</div>
+      <div class="gap-text"><strong>Apex, NC is a hidden asset.</strong> You're 15 miles from Research Triangle Park — one of the top 3 tech ecosystems in the country by employment density. IBM, Red Hat, SAS Institute, Lenovo US HQ, Cisco, and dozens of AI startups are within 30 minutes. NC State, Duke, and UNC have research labs accessible to motivated high schoolers. Most students in your position are in Ohio. You're in a genuinely valuable location.</div>
+    </div>
+    <div class="gap-row">
+      <div class="gap-label strong">STRENGTH</div>
+      <div class="gap-text"><strong>Financial motivation is actually an edge.</strong> The students who build the most are usually motivated by something real and personal. Wanting financial independence is honest and specific — it means you won't quit when it gets hard. The key is channeling that into the right decisions (building skills before chasing income, as you're already doing).</div>
+    </div>
+    <div class="gap-row">
+      <div class="gap-label gap">GAP</div>
+      <div class="gap-text"><strong>No AP strategy yet.</strong> Colleges like CMU, Georgia Tech, and UIUC look at course rigor. You need a plan: AP CS A (9th or 10th grade), AP Calc BC (10th grade), AP CS Principles (easy GPA booster), AP Statistics (directly useful for ML), AP Physics C (optional but impressive), AP Language &amp; Composition (your writing strength becomes a certified credential). Missing this planning is the most common mistake ambitious freshman make.</div>
+    </div>
+    <div class="gap-row">
+      <div class="gap-label gap">GAP</div>
+      <div class="gap-text"><strong>No research mentor yet.</strong> In 2026, the top CS programs expect to see at least one mentored research experience by senior year. Not a class project — actual collaboration with a professor or industry researcher. Research Triangle gives you access to NCSU, Duke, and UNC faculty. The best time to start cold-emailing professors is sophomore year, after you have a GitHub portfolio to show. Start building that GitHub now so the outreach has teeth.</div>
+    </div>
+    <div class="gap-row">
+      <div class="gap-label gap">GAP</div>
+      <div class="gap-text"><strong>No standardized testing timeline.</strong> PSAT is in October of 9th and 10th grade (National Merit qualifying year is 10th grade — take it seriously). SAT first attempt should be May of 10th grade. Aiming for 1520+ is achievable with your math strength. Don't leave points on the table with the verbal section — your writing strength should carry that.</div>
+    </div>
+    <div class="gap-row">
+      <div class="gap-label watch">WATCH</div>
+      <div class="gap-text"><strong>NCSSM — the wildcard you may not know about.</strong> The North Carolina School of Science and Math is a free, residential magnet school in Durham (30 minutes from Apex). It's one of the top public high schools in the country. Students apply after 10th grade to attend 11th–12th there. Admission is extremely competitive but if you have the profile by sophomore year (strong grades, GitHub, competitions), it transforms college applications. Worth keeping on your radar.</div>
+    </div>
+    <div class="gap-row">
+      <div class="gap-label watch">WATCH</div>
+      <div class="gap-text"><strong>The team-of-2–3 preference is a superpower if managed well.</strong> Building with a small team is how the best companies start. But the limitation is finding the right 1–2 people. Use Hack Club Slack and local hackathons specifically to identify potential long-term collaborators — not just one-event teammates. By junior year you want 1 person you've built 3+ projects with.</div>
+    </div>
+  </div>
+
+  <div class="callout green">
+    <strong>The Research Triangle angle nobody talks about:</strong> You can email a Duke or NC State professor about their AI research lab right now and there's a real chance of getting a response, because you're local. That is not true if you're in Kansas. Use your geography. By sophomore year, a research letter from a university professor is worth more than another hackathon win on a college application.
+  </div>
+</div>
+
+<hr>
+
+<!-- ══════════ SECTION B: 4-YEAR HIGH SCHOOL ROADMAP ══════════ -->
+<div class="section" id="fouryear">
+  <div class="section-eyebrow">Section 08 — Restored</div>
+  <div class="section-title">4-Year High School Roadmap</div>
+  <p class="section-desc">Year-by-year execution. Each year has a theme. The work you do in 9th grade becomes the foundation 12th grade is built on.</p>
+
+  <div class="callout indigo">
+    <strong>How to use this:</strong> Each year's theme tells you what to optimize for. You can't be excellent at everything simultaneously — the theme tells you where to put the extra 20% that makes the difference.
+  </div>
+
+  <div class="year-grid">
+
+    <div class="year-row">
+      <div class="yr-label">
+        <div class="yr-num">YEAR 01</div>
+        <div class="yr-year">2026–27</div>
+        <div class="yr-theme">Build the Base</div>
+      </div>
+      <div class="yr-content">
+        <div class="yr-cols">
+          <div>
+            <div class="yr-col-title">Academics</div>
+            <ul class="yr-items">
+              <li>Take AP CS Principles (easy A, official credential)</li>
+              <li>Algebra 2 / Pre-Calc — push to Calc BC track</li>
+              <li>Maximize GPA — 9th grade matters most for cumulative</li>
+              <li>English — your writing advantage becomes a grade advantage</li>
+            </ul>
+          </div>
+          <div>
+            <div class="yr-col-title">Competitions &amp; Projects</div>
+            <ul class="yr-items">
+              <li class="green">Congressional App Challenge (Oct 26 deadline)</li>
+              <li class="green">Presidential AI Challenge 2027 (register Sept)</li>
+              <li>DECA — join in September, compete Oct–April</li>
+              <li class="indigo">vsHacks + Hack the Arts (this summer)</li>
+              <li>Kaggle: Titanic submission after Phase 3</li>
+            </ul>
+          </div>
+          <div>
+            <div class="yr-col-title">Skills &amp; GitHub</div>
+            <ul class="yr-items">
+              <li>Complete ML Phases 2–4 (linear algebra through classical ML)</li>
+              <li>Launch GitHub — push daily, 3 real repos by end of year</li>
+              <li>First AI API project deployed publicly (any URL)</li>
+              <li>Learn HTML/CSS/JS basics for project demos</li>
+            </ul>
+          </div>
+          <div>
+            <div class="yr-col-title">Leadership &amp; Programs</div>
+            <ul class="yr-items">
+              <li>Found or join AI/Coding Club — aim for founder status</li>
+              <li>Join Hack Club Slack community</li>
+              <li>Inspirit AI (summer — still open)</li>
+              <li>PSAT in October — treat as practice</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="year-row">
+      <div class="yr-label">
+        <div class="yr-num">YEAR 02</div>
+        <div class="yr-year">2027–28</div>
+        <div class="yr-theme">Go Deeper</div>
+      </div>
+      <div class="yr-content">
+        <div class="yr-cols">
+          <div>
+            <div class="yr-col-title">Academics</div>
+            <ul class="yr-items">
+              <li>AP Calculus BC — take and score 5</li>
+              <li>AP CS A — the actual CS course, score 5</li>
+              <li>PSAT in October — this is the <em>National Merit qualifying year</em></li>
+              <li>SAT first attempt in May — target 1520+</li>
+            </ul>
+          </div>
+          <div>
+            <div class="yr-col-title">Competitions &amp; Projects</div>
+            <ul class="yr-items">
+              <li class="green">Apply: CMU AI Scholars (due Feb 1, 2028)</li>
+              <li class="green">Apply: MIT PRIMES (due January 2028)</li>
+              <li>MLH hackathon circuit — enter 3–4 events</li>
+              <li>DECA — aim for state-level competition</li>
+              <li>Presidential AI Challenge 2028 cycle</li>
+            </ul>
+          </div>
+          <div>
+            <div class="yr-col-title">Skills &amp; GitHub</div>
+            <ul class="yr-items">
+              <li>ML Phase 5: Deep Learning with PyTorch (fast.ai)</li>
+              <li>6+ repos on GitHub, one with 20+ stars</li>
+              <li>First real user project (someone outside school uses it)</li>
+              <li>Begin cold-emailing NC State / Duke professors</li>
+            </ul>
+          </div>
+          <div>
+            <div class="yr-col-title">Leadership &amp; Programs</div>
+            <ul class="yr-items">
+              <li>AI Club: grow to 20+ members, run workshops</li>
+              <li>MIT BWSI online prerequisites — begin now</li>
+              <li>Explore NCSSM application (apply after 10th)</li>
+              <li>DECA chapter officer role if possible</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="year-row">
+      <div class="yr-label">
+        <div class="yr-num">YEAR 03</div>
+        <div class="yr-year">2028–29</div>
+        <div class="yr-theme">Prove It</div>
+      </div>
+      <div class="yr-content">
+        <div class="yr-cols">
+          <div>
+            <div class="yr-col-title">Academics</div>
+            <ul class="yr-items">
+              <li>AP Statistics — directly reinforces ML probability foundation</li>
+              <li>AP Language &amp; Composition — your writing makes this a free 5</li>
+              <li>SAT retake if needed — lock in 1540+ score</li>
+              <li>Maintain 3.9+ cumulative GPA — junior year is watched closely</li>
+            </ul>
+          </div>
+          <div>
+            <div class="yr-col-title">Competitions &amp; Projects</div>
+            <ul class="yr-items">
+              <li class="green">Apply: RSI (Research Science Institute at MIT)</li>
+              <li class="green">Apply: MIT BWSI (if eligible — check grade cutoff)</li>
+              <li>MLH: aim to place or win an event</li>
+              <li>Enter a published research project or paper</li>
+              <li>Lablab.ai: compete in AI company-sponsored hackathons</li>
+            </ul>
+          </div>
+          <div>
+            <div class="yr-col-title">Skills &amp; GitHub</div>
+            <ul class="yr-items">
+              <li>ML Phase 6: LLMs, fine-tuning, RAG, MLOps</li>
+              <li>10+ repos. At least one research-grade project.</li>
+              <li>Active research collaboration with a professor or mentor</li>
+              <li>Begin building your flagship project (the one that defines your app)</li>
+            </ul>
+          </div>
+          <div>
+            <div class="yr-col-title">Leadership &amp; Programs</div>
+            <ul class="yr-items">
+              <li>AI Club: President or Founder — running real events</li>
+              <li>Consider organizing a small local hackathon (Apex/Triangle area)</li>
+              <li>College essay planning begins in summer</li>
+              <li>Visit Georgia Tech, CMU campus if possible</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="year-row">
+      <div class="yr-label">
+        <div class="yr-num">YEAR 04</div>
+        <div class="yr-year">2029–30</div>
+        <div class="yr-theme">Close the Deal</div>
+      </div>
+      <div class="yr-content">
+        <div class="yr-cols">
+          <div>
+            <div class="yr-col-title">Academics</div>
+            <ul class="yr-items">
+              <li>AP Physics C (optional — impressive for technical programs)</li>
+              <li>Dual enrollment or community college CS course</li>
+              <li>Finish strong — senior year grades are seen mid-year</li>
+            </ul>
+          </div>
+          <div>
+            <div class="yr-col-title">Competitions &amp; Projects</div>
+            <ul class="yr-items">
+              <li>MLH: multiple strong placements in your record</li>
+              <li>Senior capstone or independent study in AI</li>
+              <li>Consider co-founding a micro-startup / side project with income</li>
+            </ul>
+          </div>
+          <div>
+            <div class="yr-col-title">College Applications</div>
+            <ul class="yr-items">
+              <li class="green">ED1: Georgia Tech or CMU (decision by January)</li>
+              <li>Common App: UIUC, Michigan, UT Austin, Cornell</li>
+              <li>Essays: The financial independence story + the ML journey</li>
+              <li>Request rec letters by June of junior year — don't wait</li>
+            </ul>
+          </div>
+          <div>
+            <div class="yr-col-title">The Long Game</div>
+            <ul class="yr-items">
+              <li>Company idea begins crystallizing from real problems you've seen</li>
+              <li>Network: 1 person you've built 3+ projects with = future co-founder</li>
+              <li>Google CSSI / Microsoft TEALS pipeline — apply in senior year</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr>
+
+<!-- ══════════ SECTION C: SKILLS & SALARY MAP ══════════ -->
+<div class="section" id="skills">
+  <div class="section-eyebrow">Section 09 — Restored</div>
+  <div class="section-title">Future-Proof Skills &amp; 2026 Market Salaries</div>
+  <p class="section-desc">What the market pays for right now. Every phase of your ML ladder maps directly to one of these skill tiers. The goal is Phase 06 by age 22.</p>
+
+  <div class="callout gold">
+    <strong>Key insight:</strong> LLM Engineering (Phase 6) commands a 40–60% premium over baseline ML in 2026. A junior ML engineer earns $130–150K. A junior LLM engineer with fine-tuning experience earns $175–220K. The math you're doing in Phase 2 is what separates the people who can fine-tune models from those who can only call APIs.
+  </div>
+
+  <table class="skills-table">
+    <thead>
+      <tr><th>Skill / Role</th><th>2026 TC Range</th><th>Relative Level</th><th>Your ML Phase</th><th>Timeline</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="skill-name">LLM Engineer (Fine-tuning, RAG, Inference)</div><div class="skill-sub">LoRA/QLoRA, vector DBs, RLHF, prompt engineering at infra level</div></td>
+        <td><div class="salary-bar-wrap"><div class="salary-bar" style="width:90px;background:var(--gold)"></div><span class="salary-val tier1">$195K–$350K</span></div></td>
+        <td style="font-size:11px;color:var(--muted)">Highest demand<br>scarce supply</td>
+        <td style="font-family:var(--mono);font-size:11px;color:var(--indigo)">Phase 6</td>
+        <td><span class="yr-tag mid">Junior Year</span></td>
+      </tr>
+      <tr>
+        <td><div class="skill-name">AI Research Scientist</div><div class="skill-sub">Novel model architectures, published papers, PhD or near-PhD profile</div></td>
+        <td><div class="salary-bar-wrap"><div class="salary-bar" style="width:100px;background:var(--gold)"></div><span class="salary-val tier1">$200K–$400K+</span></div></td>
+        <td style="font-size:11px;color:var(--muted)">PhD typically<br>required</td>
+        <td style="font-family:var(--mono);font-size:11px;color:var(--indigo)">Ph.D. track</td>
+        <td><span class="yr-tag later">Optional path</span></td>
+      </tr>
+      <tr>
+        <td><div class="skill-name">ML Engineer</div><div class="skill-sub">PyTorch, model training at scale, deployment pipelines, A/B testing</div></td>
+        <td><div class="salary-bar-wrap"><div class="salary-bar" style="width:72px;background:var(--green)"></div><span class="salary-val tier2">$150K–$250K</span></div></td>
+        <td style="font-size:11px;color:var(--muted)">High demand<br>good supply</td>
+        <td style="font-family:var(--mono);font-size:11px;color:var(--indigo)">Phase 5</td>
+        <td><span class="yr-tag mid">Sophomore</span></td>
+      </tr>
+      <tr>
+        <td><div class="skill-name">AI Product Manager</div><div class="skill-sub">Technical enough to evaluate models, strong communication, roadmapping</div></td>
+        <td><div class="salary-bar-wrap"><div class="salary-bar" style="width:70px;background:var(--green)"></div><span class="salary-val tier2">$160K–$280K</span></div></td>
+        <td style="font-size:11px;color:var(--muted)">Uses all 4<br>of your strengths</td>
+        <td style="font-family:var(--mono);font-size:11px;color:var(--indigo)">Phase 4+</td>
+        <td><span class="yr-tag mid">College</span></td>
+      </tr>
+      <tr>
+        <td><div class="skill-name">MLOps / Platform Engineer</div><div class="skill-sub">Kubeflow, SageMaker, model monitoring, data pipelines, infra at scale</div></td>
+        <td><div class="salary-bar-wrap"><div class="salary-bar" style="width:65px;background:var(--green)"></div><span class="salary-val tier2">$140K–$220K</span></div></td>
+        <td style="font-size:11px;color:var(--muted)">High demand<br>underrated</td>
+        <td style="font-family:var(--mono);font-size:11px;color:var(--indigo)">Phase 6</td>
+        <td><span class="yr-tag later">Junior+</span></td>
+      </tr>
+      <tr>
+        <td><div class="skill-name">Full-Stack Engineer + AI Integration</div><div class="skill-sub">React/Next.js, APIs, LLM integration, shipping products end-to-end</div></td>
+        <td><div class="salary-bar-wrap"><div class="salary-bar" style="width:58px;background:var(--indigo)"></div><span class="salary-val tier3">$130K–$200K</span></div></td>
+        <td style="font-size:11px;color:var(--muted)">Best for early<br>startups</td>
+        <td style="font-family:var(--mono);font-size:11px;color:var(--indigo)">Phase 3–4</td>
+        <td><span class="yr-tag now">This year</span></td>
+      </tr>
+      <tr>
+        <td><div class="skill-name">Data Scientist</div><div class="skill-sub">Pandas, SQL, statistics, visualization, business insight from data</div></td>
+        <td><div class="salary-bar-wrap"><div class="salary-bar" style="width:50px;background:var(--indigo)"></div><span class="salary-val tier3">$120K–$180K</span></div></td>
+        <td style="font-size:11px;color:var(--muted)">Entry point<br>to the field</td>
+        <td style="font-family:var(--mono);font-size:11px;color:var(--indigo)">Phase 3</td>
+        <td><span class="yr-tag now">Summer</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout green">
+    <strong>The founder path changes the math entirely:</strong> As a founder, your compensation is equity. A company that raises a $5M seed round at a 20% founder share is worth $1M to you at that moment — before any revenue. A successful exit of a $50M company returns $10M+ to a founding team. The skills you're building are both the tools to get there AND the credentials to earn $200K+ while you're building toward it.
+  </div>
+</div>
+
+<hr>
+
+<!-- ══════════ SECTION D: READING LIST ══════════ -->
+<div class="section" id="books">
+  <div class="section-eyebrow">Section 10 — Restored</div>
+  <div class="section-title">Complete Reading List</div>
+  <p class="section-desc">Every book here was chosen because it builds a mental model you can't get from videos or courses. Sequenced to match where you'll be when you read it.</p>
+
+  <div class="book-stack">
+    <div class="book-row"><div class="book-n">1</div><div><div class="book-title">Zero to One</div><div class="book-auth">Peter Thiel</div><div class="book-why">The most important book for understanding why most businesses fail and what makes the rare monopoly. Thiel's contrarian thinking will shape how you evaluate business ideas for the rest of your life. Read it now before you form opinions about "what kinds of companies are possible."</div></div><div><span class="when-badge now">NOW</span></div></div>
+    <div class="book-row"><div class="book-n">2</div><div><div class="book-title">Rich Dad Poor Dad</div><div class="book-auth">Robert Kiyosaki</div><div class="book-why">The financial independence mindset — assets vs. liabilities, cash flow thinking. The accounting is oversimplified but the mental model is correct. Read it now while the habits that define your financial future are still being formed.</div></div><div><span class="when-badge now">NOW</span></div></div>
+    <div class="book-row"><div class="book-n">3</div><div><div class="book-title">Deep Work</div><div class="book-auth">Cal Newport</div><div class="book-why">The most practical book for your summer schedule right now. Newport proves that the ability to do deep, distraction-free technical work is the scarcest skill in the modern economy — and it's a trainable skill. Your 90-minute study blocks are deep work. This book tells you why they matter and how to protect them.</div></div><div><span class="when-badge now">NOW</span></div></div>
+    <div class="book-row"><div class="book-n">4</div><div><div class="book-title">The Lean Startup</div><div class="book-auth">Eric Ries</div><div class="book-why">Build-Measure-Learn. The framework for moving fast without wasting months building something nobody wants. Essential for every hackathon and every project you'll ever start. The MVP mindset will save you hundreds of hours.</div></div><div><span class="when-badge now">SUMMER</span></div></div>
+    <div class="book-row"><div class="book-n">5</div><div><div class="book-title">The Almanack of Naval Ravikant</div><div class="book-auth">Eric Jorgenson (Naval's ideas)</div><div class="book-why">Free at navalmanack.com. The clearest thinking on wealth creation, leverage, and building a life around specific knowledge that exists anywhere. Naval's framework: wealth = specific knowledge × leverage × accountability. Your ML + writing combination is the beginning of specific knowledge.</div></div><div><span class="when-badge free">FREE · SUMMER</span></div></div>
+    <div class="book-row"><div class="book-n">6</div><div><div class="book-title">The Hard Thing About Hard Things</div><div class="book-auth">Ben Horowitz</div><div class="book-why">What nobody tells you about startups. Not the glamorous parts — the parts where everything is broken, you can't make payroll, and you still have to make decisions. Read this after Lean Startup to understand that entrepreneurship is decision-making under uncertainty, not just building cool products.</div></div><div><span class="when-badge now">SUMMER</span></div></div>
+    <div class="book-row"><div class="book-n">7</div><div><div class="book-title">The Mom Test</div><div class="book-auth">Rob Fitzpatrick</div><div class="book-why">The most underrated book in entrepreneurship. How to talk to customers in a way that reveals real problems — not what people say they want, but what they actually need. When you start looking for a business idea in 10th–11th grade, this book is the tool for finding real ones vs. imagined ones.</div></div><div><span class="when-badge fall">FRESHMAN FALL</span></div></div>
+    <div class="book-row"><div class="book-n">8</div><div><div class="book-title">Thinking, Fast and Slow</div><div class="book-auth">Daniel Kahneman</div><div class="book-why">The science of how humans actually make decisions. System 1 vs. System 2 thinking. This builds your ability to reason about users (why people use your products), about hiring (who to trust), and about your own biases. Essential reading for any founder or product builder.</div></div><div><span class="when-badge fall">FRESHMAN FALL</span></div></div>
+    <div class="book-row"><div class="book-n">9</div><div><div class="book-title">High Output Management</div><div class="book-auth">Andy Grove (Intel)</div><div class="book-why">The management bible written by one of the greatest tech executives in history. Even though you're building a 2–3 person team, the principles here — leverage, OKRs, 1-on-1s — are what distinguish founders who can scale from those whose companies plateau at 5 people.</div></div><div><span class="when-badge soph">SOPHOMORE</span></div></div>
+    <div class="book-row"><div class="book-n">10</div><div><div class="book-title">The Innovator's Dilemma</div><div class="book-auth">Clayton Christensen</div><div class="book-why">Why do dominant companies fail? The answer is that they do everything right — and it kills them. Disruptive innovation theory. Understanding this makes you able to see where incumbents are vulnerable and where startups have genuine openings. AI is a classic disruptive technology. This book explains why.</div></div><div><span class="when-badge soph">SOPHOMORE</span></div></div>
+    <div class="book-row"><div class="book-n">11</div><div><div class="book-title">Paul Graham's Essays</div><div class="book-auth">paulgraham.com · Free</div><div class="book-why">Start with: "Do Things That Don't Scale," "How to Get Startup Ideas," "Maker's Schedule vs. Manager's Schedule," "Keep Your Identity Small." PG's essays collectively contain more startup wisdom than any book. Read one per week throughout high school. Free. Timeless.</div></div><div><span class="when-badge free">FREE · ONGOING</span></div></div>
+    <div class="book-row"><div class="book-n">12</div><div><div class="book-title">Crossing the Chasm</div><div class="book-auth">Geoffrey Moore</div><div class="book-why">How technology products move from early adopters to the mainstream market. The "chasm" is where most tech startups die. Every product you'll ever build will face this challenge. Read in junior year when you're starting to think seriously about what your company will actually do.</div></div><div><span class="when-badge soph">JUNIOR</span></div></div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ══════════ SECTION E: COLLEGE STRATEGY ══════════ -->
+<div class="section" id="college">
+  <div class="section-eyebrow">Section 11 — Restored</div>
+  <div class="section-title">College Strategy — Full Breakdown</div>
+  <p class="section-desc">What you're actually competing for, what each school values, and how to position the application. Your profile is strong — but so is everyone else applying to these schools.</p>
+
+  <div class="callout indigo">
+    <strong>The core insight:</strong> Admissions to GT, CMU, UIUC, Michigan, and UT Austin CS is not about being a "well-rounded student." It's about being a deeply technical student who can also communicate and lead. That's exactly your profile. The competition is other kids who have the same GPA and test scores as you. The tiebreaker is the story — and your story (financial motivation + ML self-teaching + hackathons + all four strengths) is genuinely differentiated.
+  </div>
+
+  <div class="col-schools">
+    <div class="school-row">
+      <div><div class="school-name">Carnegie Mellon (School of Computer Science)</div><div class="school-detail">Admission rate: ~10% CS · SAT target: 1540+ · Most selective of your targets. CMU SCS is arguably the best CS undergrad program in the world. What gets you in: extraordinary technical portfolio, research experience, competitions that prove you can build. Early Decision is recommended — CMU rewards demonstrated interest strongly.</div></div>
+      <div><span class="tier-badge reach">REACH</span></div>
+    </div>
+    <div class="school-row">
+      <div><div class="school-name">Georgia Tech (College of Computing)</div><div class="school-detail">Admission rate: ~17% CS out-of-state · SAT target: 1510+ · Your most strategically smart target. GT's AI program is top-5. The Research Triangle to Atlanta connection means you understand the region. GT has a strong ML community and founder culture. Apply ED1 here — this is your best shot at an early decision.</div></div>
+      <div><span class="tier-badge target">TARGET/REACH</span></div>
+    </div>
+    <div class="school-row">
+      <div><div class="school-name">UIUC (CS + Engineering)</div><div class="school-detail">Admission rate: ~20% CS · SAT target: 1500+ · Produces more startup founders per capita than almost any school outside Stanford. Known for strong ML research groups and direct industry pipelines. Apply Regular Decision.</div></div>
+      <div><span class="tier-badge target">TARGET</span></div>
+    </div>
+    <div class="school-row">
+      <div><div class="school-name">University of Michigan (CS / Engineering)</div><div class="school-detail">Admission rate: ~18% CS out-of-state · SAT target: 1500+ · Excellent CS program, strong entrepreneurship ecosystem (Michigan Ross business school collaboration), good research opportunities. Apply Regular Decision.</div></div>
+      <div><span class="tier-badge target">TARGET</span></div>
+    </div>
+    <div class="school-row">
+      <div><div class="school-name">UT Austin (CS / Turing Scholars Honors)</div><div class="school-detail">Admission rate: ~9% CS out-of-state · SAT target: 1480+ · Austin's tech scene is one of the strongest in the country. If you get into Turing Scholars (the honors CS program), it rivals any program on this list. Apply to Turing specifically.</div></div>
+      <div><span class="tier-badge target">TARGET</span></div>
+    </div>
+    <div class="school-row">
+      <div><div class="school-name">NC State (CS) · UNC Chapel Hill (CS) · Case Western</div><div class="school-detail">Strong in-state options. NC State's CS department is excellent and you have in-state advantage. UNC Chapel Hill has strong research and a great campus. Case Western has strong CS and generous merit aid. These are your safe/likely schools — strong programs, not consolation prizes.</div></div>
+      <div><span class="tier-badge likely">LIKELY</span></div>
+    </div>
+  </div>
+
+  <div class="col-grid">
+    <div class="col-card">
+      <div class="col-card-label">What Makes Your App Stand Out</div>
+      <div class="col-card-title">The Differentiated Story</div>
+      <div class="col-card-body">Most CS applicants to GT and CMU have high GPAs and good test scores. Many have done coding competitions. Fewer have done hackathons. Almost none have: (1) self-directed through linear algebra at 14, (2) been motivated by a specific financial goal, (3) combined that technical focus with leadership (AI club founder) and writing strength. The combination is the story. Be honest about the money motivation — it's specific, it's human, and it explains your level of commitment better than "I love computers."</div>
+      <div class="col-tip">Essay angle: "I taught myself machine learning not because a school told me to, but because I understood, at 14, exactly what that knowledge was worth."</div>
+    </div>
+    <div class="col-card">
+      <div class="col-card-label">AP Course Strategy</div>
+      <div class="col-card-title">Classes That Prove Your Track</div>
+      <div class="col-card-body"><strong>9th grade:</strong> AP CS Principles (easy credential, free 5), Honors/Pre-Calc<br><strong>10th grade:</strong> AP Calculus BC (target 5), AP CS A (target 5)<br><strong>11th grade:</strong> AP Statistics (directly useful for ML probability), AP Language &amp; Comp (your writing strength = easy 5), AP Physics C optional<br><strong>12th grade:</strong> AP Microeconomics or AP Macro (useful for business thinking), Independent Study in AI if available</div>
+      <div class="col-tip">Caveat: Don't take APs just to take them. 5–6 APs in relevant subjects scored 5 beats 10 APs with mixed scores.</div>
+    </div>
+    <div class="col-card">
+      <div class="col-card-label">The Activities Hierarchy</div>
+      <div class="col-card-title">What Matters in What Order</div>
+      <div class="col-card-body"><strong>Tier 1 (major impact):</strong> RSI, CMU AI Scholars, Congressional App Challenge win, Presidential AI Challenge national placement, research publication with university mentor<br><strong>Tier 2 (solid impact):</strong> CAC district placement, MLH hackathon win, DECA state, AI club founder, 3+ public GitHub projects with users<br><strong>Tier 3 (supporting evidence):</strong> Kaggle competition placements, Hack Club participation, Inspirit AI, multiple hackathon completions</div>
+      <div class="col-tip">One Tier 1 achievement + two Tier 2 achievements + consistent GitHub = very strong CS application.</div>
+    </div>
+    <div class="col-card">
+      <div class="col-card-label">The Recommendation Letter Strategy</div>
+      <div class="col-card-title">Who to Ask and When</div>
+      <div class="col-card-body">Ask by June of junior year — not October of senior year. Target: (1) CS or math teacher who has seen your work deeply, (2) a university research mentor or Inspirit AI instructor who can speak to your technical capability at a level teachers can't, (3) optionally a DECA advisor if you do well there. Build real relationships — show up to office hours, ask genuine questions, share what you're building. Teachers write better letters for students they know beyond their grades.</div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ══════════ SECTION F: 20-YEAR VISION ══════════ -->
+<div class="section" id="vision">
+  <div class="section-eyebrow">Section 12 — Restored</div>
+  <div class="section-title">The 20-Year Vision</div>
+  <p class="section-desc">Where this goes if you execute. Not a guarantee — a calibrated projection based on the path you're on and realistic outcomes at each stage.</p>
+
+  <div class="pull">The goal isn't to "work in AI." The goal is to <em>own something</em> — a company, a product, a market position — that generates wealth and freedom independent of your hours worked.</div>
+
+  <div class="vision-line">
+    <div class="vl-item">
+      <div class="vl-dot gold"></div>
+      <div class="vl-age">Age 14–18 · High School (2026–2030)</div>
+      <div class="vl-phase">The Foundation Phase</div>
+      <div class="vl-body">Build the rarest combination in tech: deep ML knowledge + the ability to communicate, sell, and lead. Graduate with a public GitHub portfolio of real projects, 2–3 hackathon wins, at minimum one prestigious program (CMU AI Scholars, RSI, or similar), a research experience, and one project with real users. The specific technical skills matter less at this stage than the habit of <strong>building things and shipping them publicly</strong>.</div>
+    </div>
+    <div class="vl-item">
+      <div class="vl-dot gold"></div>
+      <div class="vl-age">Age 18–22 · College (2030–2034)</div>
+      <div class="vl-phase">The Acceleration Phase</div>
+      <div class="vl-body">College isn't just education — it's network acquisition, research depth, and the time to build at a level that's hard after you're employed. By junior year of college, you should have: completed an ML research project, done at least one internship at an AI company, built a project that has real users (hundreds to thousands), and found 1–2 potential co-founders. <strong>GPA matters less here than what you build and who you know.</strong> Aim for FAANG, AI lab, or funded AI startup internship by junior summer.</div>
+    </div>
+    <div class="vl-item">
+      <div class="vl-dot indigo"></div>
+      <div class="vl-age">Age 22–27 · First Job Phase (2034–2039)</div>
+      <div class="vl-phase">The Earning and Learning Phase</div>
+      <div class="vl-body">Target: ML Engineer or AI Product role at a top company. Realistic compensation with a strong CS degree and portfolio: <strong>$150K–$230K total comp in year 1, growing to $200K–$300K+ by year 3–4.</strong> This period serves two purposes: (1) generating real financial capital — at $200K with disciplined saving (50% savings rate), you accumulate $400K–$500K in 5 years, which is meaningful startup runway, and (2) developing deep domain knowledge in a real market with real problems — this is where your business idea comes from. The best founders almost always found a real problem by working inside the industry they're disrupting.</div>
+    </div>
+    <div class="vl-item">
+      <div class="vl-dot indigo"></div>
+      <div class="vl-age">Age 27–30 · Pre-Founding (2039–2042)</div>
+      <div class="vl-phase">The Positioning Phase</div>
+      <div class="vl-body">You have identified a real problem from the inside. You have $300K–$500K in personal savings (startup runway). You have a potential co-founder you've built with for years. You have a network of engineers, investors, and potential customers from your time in industry. This is when you de-risk the founding: do you have 3 people who will pay for your product before you build it? (Use The Mom Test.) If yes — <strong>quit and build.</strong></div>
+    </div>
+    <div class="vl-item">
+      <div class="vl-dot green"></div>
+      <div class="vl-age">Age 30–35 · Founding and Scaling (2042–2047)</div>
+      <div class="vl-phase">The Company Phase</div>
+      <div class="vl-body">You launch with 2–3 people (your preferred team size). You raise a seed round ($1–3M) or bootstrap with your savings. You build toward product-market fit. <strong>This is the hardest part.</strong> Horowitz's book prepares you for this phase more than any other. The skills that get you to this point — technical depth, communication, leadership, financial literacy — are exactly the four axes you're building now. At the intersection: a founder who can build, sell, manage, and think clearly about money. That's rare. That's the person who succeeds.</div>
+    </div>
+    <div class="vl-item">
+      <div class="vl-dot green"></div>
+      <div class="vl-age">Age 35+ · The Outcome (2047+)</div>
+      <div class="vl-phase">Financial Independence Achieved</div>
+      <div class="vl-body">A successful exit (acquisition or IPO) of a $30–100M company with a 20–40% founder stake = <strong>$6M–$40M personal outcome.</strong> Even at the low end, financial independence is achieved. But the more likely scenario: the company keeps going. You own equity in a growing business. You have a salary you set. You work on problems you chose. <strong>This is what financial freedom actually looks like.</strong> It's not lottery winnings — it's a compounding series of correct decisions made over 20 years, starting with the linear algebra you're studying right now.</div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ══════════ SECTION G: PROJECT IDEAS ══════════ -->
+<div class="section" id="projects">
+  <div class="section-eyebrow">New Section — Main Ask</div>
+  <div class="section-title">5 Project Blueprints — Built for You</div>
+  <p class="section-desc">Each project was designed specifically around your profile: current skill level (Python basics + linear algebra), your timeline (Congressional App Challenge by October 26), your strengths (all four), and your location (Research Triangle, NC). Every project starts buildable right now and grows in complexity as your ML skills develop.</p>
+
+  <div class="callout gold">
+    <strong>How to choose:</strong> If you can only do one this year, do <strong>Project 01 (CivicLens)</strong> — its strategic alignment with the Congressional App Challenge is too good to pass up. The judges are literally Congress members; you're building a tool about Congress. That's the kind of thing that wins districts. Run a second project (HackFind or LearnLadder) in parallel as your "always-growing" GitHub portfolio piece.
+  </div>
+
+  <div class="project-list">
+
+    <!-- PROJECT 1 -->
+    <div class="project-card p1">
+      <div class="project-inner">
+        <div class="p-header">
+          <div class="p-title-block">
+            <div class="p-num">PROJECT 01</div>
+            <div class="p-name">CivicLens</div>
+            <div class="p-tagline">"Making democracy readable."</div>
+          </div>
+          <div class="p-badges">
+            <span class="p-badge cac">★ #1 for CAC</span>
+            <span class="p-badge impact">Civic Impact</span>
+            <span class="p-badge github">Buildable Now</span>
+          </div>
+        </div>
+
+        <div class="p-section-title">The Problem</div>
+        <div class="p-body">Congressional bills average <strong>17,000 words</strong> and are written in legalese that most Americans — including the people most affected — cannot parse. Young people disengage from policy not because they don't care, but because the information is literally inaccessible. There's no tool that takes a bill number and returns a plain-English breakdown in under 10 seconds.</div>
+
+        <div class="p-section-title">Your Solution</div>
+        <div class="p-body">A web app where you enter any U.S. bill number (e.g., <em>H.R. 3752</em>) or paste bill text. The app fetches the bill via Congress.gov's free API, sends it to an AI model, and returns: <strong>(1) a plain-English summary at 3 reading levels</strong> (5th grade, high school, college), <strong>(2) who specifically benefits or is affected</strong>, <strong>(3) your NC representatives' voting records</strong> on similar legislation, and <strong>(4) links to both supporting and opposing perspectives</strong> from credible sources.</div>
+
+        <div class="p-section-title">Why It Fits Your Profile Exactly</div>
+        <div class="p-body">Your <strong>writing strength</strong> means you understand rhetoric and complex text. Your <strong>coding skills</strong> build the tool. Your <strong>communication strength</strong> means you can pitch it to teachers and civic organizations. The NC angle means you can demo with real NC representatives' records — hyperlocal and real. And the CAC strategic angle is simply unbeatable: you're building a congressional transparency tool for a competition <em>judged by Congress members</em>.</div>
+
+        <div class="p-section-title">Technical Phases</div>
+        <div class="phase-grid">
+          <div class="phase-cell ph-now">
+            <div class="pc-num">PHASE 1 · NOW</div>
+            <div class="pc-title now">Build in 2 Weeks</div>
+            <div class="pc-body">Python script: Congress.gov API → fetch bill text → Claude API → structured summary → output to static HTML. Deployable immediately on GitHub Pages.</div>
+            <div class="pc-when">Required: Python + API calls</div>
+          </div>
+          <div class="phase-cell">
+            <div class="pc-num">PHASE 2 · SUMMER</div>
+            <div class="pc-title summer">Web App</div>
+            <div class="pc-body">Flask backend, clean UI, NC representative tracker, search by bill number or topic keyword, mobile-responsive design.</div>
+            <div class="pc-when">Required: Flask, basic HTML/CSS</div>
+          </div>
+          <div class="phase-cell">
+            <div class="pc-num">PHASE 3 · SOPHOMORE</div>
+            <div class="pc-title soph">ML Layer</div>
+            <div class="pc-body">Sentiment analysis on bill language (hostile/neutral/supportive toward different groups), trend analysis across multiple bills in a policy area, automatic issue-tag classification.</div>
+            <div class="pc-when">Required: Phase 4 ML (sklearn)</div>
+          </div>
+          <div class="phase-cell">
+            <div class="pc-num">PHASE 4 · JUNIOR</div>
+            <div class="pc-title junior">Research Grade</div>
+            <div class="pc-body">Named entity recognition to identify all affected stakeholders. Fine-tuned model trained on legislative text. Potential to publish methodology as a paper.</div>
+            <div class="pc-when">Required: Phase 5–6 (PyTorch, LLMs)</div>
+          </div>
+        </div>
+
+        <div class="p-section-title">GitHub Structure</div>
+        <div class="gh-tree">
+<span class="dir">civicLens/</span>
+├── <span class="file">README.md</span>  <span class="comment">← Demo GIF + clear "why this exists" story</span>
+├── <span class="dir">backend/</span>
+│   ├── <span class="file">app.py</span>  <span class="comment">← Flask API server</span>
+│   └── <span class="file">bill_fetcher.py</span>  <span class="comment">← Congress.gov API integration</span>
+├── <span class="dir">ai/</span>
+│   └── <span class="file">summarize.py</span>  <span class="comment">← Claude/GPT prompt chain</span>
+├── <span class="dir">frontend/</span>
+│   └── <span class="file">index.html + style.css</span>
+├── <span class="dir">data/</span>
+│   └── <span class="file">nc_representatives.json</span>  <span class="comment">← NC-specific voting records</span>
+└── <span class="dir">demo/</span>
+    └── <span class="file">example_analyses/</span>  <span class="comment">← 5 pre-run bills showing your tool working</span>
+        </div>
+
+        <div class="p-bottom">
+          <div>
+            <div class="pb-cell-label">CAC Competition Angle</div>
+            <div class="pb-cell-val gold">Strongest possible strategic fit. Civic transparency tool for a competition judged by Congress members. Demos perfectly in 2 minutes.</div>
+          </div>
+          <div>
+            <div class="pb-cell-label">Traction Plan</div>
+            <div class="pb-cell-val">Demo to your social studies / civics teacher. Offer it free to your school for a civics unit. Contact local NC journalism organizations. One news mention = thousands of users.</div>
+          </div>
+          <div>
+            <div class="pb-cell-label">College Essay Line</div>
+            <div class="pb-cell-val green">"At 15, I built a tool that 3 NC teachers now use to teach students about the bills that affect their own lives."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="project-card p2">
+      <div class="project-inner">
+        <div class="p-header">
+          <div class="p-title-block">
+            <div class="p-num">PROJECT 02</div>
+            <div class="p-name">LearnLadder</div>
+            <div class="p-tagline">"Your personal ML roadmap, built for you — not for everyone."</div>
+          </div>
+          <div class="p-badges">
+            <span class="p-badge story">Your Story</span>
+            <span class="p-badge impact">Edu Impact</span>
+            <span class="p-badge github">Buildable Now</span>
+          </div>
+        </div>
+
+        <div class="p-section-title">The Problem</div>
+        <div class="p-body">Hundreds of thousands of students want to learn ML but have no idea where to start. Resources are overwhelming, contradictory, and not personalized. "Just watch Andrew Ng" is useless advice to someone who doesn't know what linear algebra is. The result: most quit in the first month. <strong>The information exists. The personalized guidance does not.</strong></div>
+
+        <div class="p-section-title">Your Solution</div>
+        <div class="p-body">A web app that asks 6–8 questions (current coding level, math background, weekly time available, goal, target programs, learning style preference) and generates a <strong>completely personalized, phased ML learning path</strong> with free resources, realistic timelines, and milestone checkpoints — exactly like what you built through your Claude conversations, but automated and available to everyone.</div>
+
+        <div class="p-section-title">Why It Fits Your Profile Exactly</div>
+        <div class="p-body">This is literally your story. <strong>You needed this tool. It didn't exist. You built your plan through a series of conversations.</strong> Now you're building the tool that automates that for others. Every feature you add is one you understand from personal experience. The "user" is always you — which is the best possible starting point for building something people actually want. And every new user validates your own journey as worth replicating.</div>
+
+        <div class="p-section-title">Technical Phases</div>
+        <div class="phase-grid">
+          <div class="phase-cell ph-now">
+            <div class="pc-num">PHASE 1 · NOW</div>
+            <div class="pc-title now">Rule-Based MVP</div>
+            <div class="pc-body">Static HTML/JS questionnaire (6 questions). Rule-based path selection: if (beginner + 2hrs/day + goal=startup) → path A. Clean output page with curated resources. No backend needed yet.</div>
+            <div class="pc-when">Required: HTML, CSS, basic JS</div>
+          </div>
+          <div class="phase-cell">
+            <div class="pc-num">PHASE 2 · SUMMER</div>
+            <div class="pc-title summer">AI-Powered</div>
+            <div class="pc-body">Swap rule-based logic for Claude API: user answers → AI generates fully custom narrative roadmap with specific resources, week-by-week schedule, and milestone descriptions.</div>
+            <div class="pc-when">Required: API calls, Flask</div>
+          </div>
+          <div class="phase-cell">
+            <div class="pc-num">PHASE 3 · SOPHOMORE</div>
+            <div class="pc-title soph">Progress Tracking</div>
+            <div class="pc-body">User accounts, ability to mark milestones complete, roadmap updates dynamically as user progresses, community comparison ("you're ahead of 73% of users at this stage").</div>
+            <div class="pc-when">Required: SQL/database basics</div>
+          </div>
+          <div class="phase-cell">
+            <div class="pc-num">PHASE 4 · JUNIOR</div>
+            <div class="pc-title junior">Recommendation ML</div>
+            <div class="pc-body">Train a recommendation model on completion data: "Users with your profile who complete milestone X in under 3 weeks go on to finish Phase 4 in 8 weeks." Real ML powering an ML learning tool.</div>
+            <div class="pc-when">Required: Phase 4–5 ML skills</div>
+          </div>
+        </div>
+
+        <div class="p-section-title">GitHub Structure</div>
+        <div class="gh-tree">
+<span class="dir">learnLadder/</span>
+├── <span class="file">README.md</span>  <span class="comment">← "I needed this. It didn't exist. I built it."</span>
+├── <span class="dir">frontend/</span>
+│   ├── <span class="file">index.html</span>  <span class="comment">← Questionnaire UI</span>
+│   └── <span class="file">roadmap.html</span>  <span class="comment">← Output / roadmap display</span>
+├── <span class="dir">api/</span>
+│   └── <span class="file">generate_path.py</span>  <span class="comment">← AI roadmap generation</span>
+├── <span class="dir">resources/</span>
+│   └── <span class="file">curated_resources.json</span>  <span class="comment">← 60+ vetted free resources, tagged by phase</span>
+└── <span class="file">CONTRIBUTING.md</span>  <span class="comment">← Invite others to add resources → community project</span>
+        </div>
+
+        <div class="p-bottom">
+          <div>
+            <div class="pb-cell-label">Traction Plan</div>
+            <div class="pb-cell-val">Post in Hack Club Slack, r/learnmachinelearning, r/cscareerquestions. First 100 users generates data. 1,000 users is a strong portfolio metric. Make it open source — community adds resources.</div>
+          </div>
+          <div>
+            <div class="pb-cell-label">CAC Angle</div>
+            <div class="pb-cell-val">Strong. Serves students. AI-powered. Educational social impact. Could demo live during judging.</div>
+          </div>
+          <div>
+            <div class="pb-cell-label">College Essay Line</div>
+            <div class="pb-cell-val green">"I built the roadmap I wish I had at 14, and 2,000 students have used it since. Their completion rate is 4× the industry average for self-directed learning."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 3 -->
+    <div class="project-card p3">
+      <div class="project-inner">
+        <div class="p-header">
+          <div class="p-title-block">
+            <div class="p-num">PROJECT 03</div>
+            <div class="p-name">HackFind</div>
+            <div class="p-tagline">"Find your next hackathon in 30 seconds. Filter for high schoolers, by high schoolers."</div>
+          </div>
+          <div class="p-badges">
+            <span class="p-badge github">Open Source</span>
+            <span class="p-badge impact">Community</span>
+            <span class="p-badge story">You Are the User</span>
+          </div>
+        </div>
+
+        <div class="p-section-title">The Problem</div>
+        <div class="p-body">There's no single, accurate, high-quality source for hackathons that high schoolers can actually attend. MLH is collegiate-first. Hack Club's calendar is incomplete. Devpost requires manual search with no age filter. You personally had to search 6 different websites just to find vsHacks and Hack the Arts. <strong>Every ambitious high school builder faces this exact problem every time they want to compete.</strong></div>
+
+        <div class="p-section-title">Your Solution</div>
+        <div class="p-body">A clean, fast hackathon discovery platform built specifically for high schoolers. Aggregates from MLH, Hack Club, Devpost, Lablab.ai, and manual curation. Filters include: <strong>age eligibility</strong>, <strong>online vs. in-person</strong>, location radius, team size, tech focus (AI, web, hardware, no-code), difficulty level, and registration deadline. Shows you what's open right now in one glance.</div>
+
+        <div class="p-section-title">Why It Fits Your Profile Exactly</div>
+        <div class="p-body">You <strong>are the user</strong>. You personally encountered this problem in June 2026 while planning your summer. Your leadership and organizing strength means you can build community around it. Because it's open-source, Hack Club members will contribute to it — community maintenance means it stays current without you maintaining it manually. If the Hack Club community adopts it, you instantly have hundreds of users. <strong>Product thinking matters as much as technical skill here.</strong></div>
+
+        <div class="p-section-title">Technical Phases</div>
+        <div class="phase-grid">
+          <div class="phase-cell ph-now">
+            <div class="pc-num">PHASE 1 · NOW</div>
+            <div class="pc-title now">Static MVP</div>
+            <div class="pc-body">Python script pulls from public Hack Club GitHub calendar + manual entries → outputs to clean static HTML page. Updated manually weekly. Ships in 3 days.</div>
+            <div class="pc-when">Required: Python, HTML/CSS</div>
+          </div>
+          <div class="phase-cell">
+            <div class="pc-num">PHASE 2 · SUMMER</div>
+            <div class="pc-title summer">Live Database</div>
+            <div class="pc-body">Automated scrapers (BeautifulSoup/Selenium), JSON database of events, real-time filter UI in JS, submit-a-hackathon form for community contributions.</div>
+            <div class="pc-when">Required: Pandas, web scraping</div>
+          </div>
+          <div class="phase-cell">
+            <div class="pc-num">PHASE 3 · SOPHOMORE</div>
+            <div class="pc-title soph">Alerts + Calendar</div>
+            <div class="pc-body">Email/notification alerts for new events matching your filter preferences, iCal export, Google Calendar integration, saved filter profiles.</div>
+            <div class="pc-when">Required: Email APIs, SQL</div>
+          </div>
+          <div class="phase-cell">
+            <div class="pc-num">PHASE 4 · JUNIOR</div>
+            <div class="pc-title junior">Team Finder</div>
+            <div class="pc-body">Profile page for users (skills, past hacks, location), team-finding feature ("looking for a Python + ML person for vsHacks"), matchmaking algorithm based on complementary skills.</div>
+            <div class="pc-when">Required: Full-stack + basic rec system</div>
+          </div>
+        </div>
+
+        <div class="p-section-title">GitHub Structure</div>
+        <div class="gh-tree">
+<span class="dir">hackFind/</span>
+├── <span class="file">README.md</span>  <span class="comment">← "Built by a high schooler, for high schoolers"</span>
+├── <span class="dir">scrapers/</span>
+│   ├── <span class="file">hackclub_scraper.py</span>
+│   └── <span class="file">mlh_scraper.py</span>
+├── <span class="dir">data/</span>
+│   └── <span class="file">hackathons.json</span>  <span class="comment">← The database, versioned in git</span>
+├── <span class="dir">frontend/</span>
+│   └── <span class="file">index.html + filter.js</span>
+├── <span class="file">CONTRIBUTING.md</span>  <span class="comment">← How to submit a hackathon (community contribution)</span>
+└── <span class="file">HOW_TO_ADD.md</span>  <span class="comment">← 3-step guide for anyone to add an event</span>
+        </div>
+
+        <div class="p-bottom">
+          <div>
+            <div class="pb-cell-label">Traction Plan</div>
+            <div class="pb-cell-val">Post in Hack Club Slack on Day 1. This is exactly their community. If they endorse it, it gets hundreds of users before you do anything else. That's the whole strategy.</div>
+          </div>
+          <div>
+            <div class="pb-cell-label">CAC Angle</div>
+            <div class="pb-cell-val">Good but not the strongest. Better as a portfolio/community project than CAC submission specifically.</div>
+          </div>
+          <div>
+            <div class="pb-cell-label">College Essay Line</div>
+            <div class="pb-cell-val green">"I couldn't find the hackathons I wanted to compete in, so I built the aggregator. It now serves 800 high school builders monthly."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 4 -->
+    <div class="project-card p4">
+      <div class="project-inner">
+        <div class="p-header">
+          <div class="p-title-block">
+            <div class="p-num">PROJECT 04</div>
+            <div class="p-name">MLMath Tutor</div>
+            <div class="p-tagline">"The AI tutor that explains the math behind machine learning — not just the code."</div>
+          </div>
+          <div class="p-badges">
+            <span class="p-badge story">Built While Learning</span>
+            <span class="p-badge impact">Edu Impact</span>
+            <span class="p-badge github">Buildable Now</span>
+          </div>
+        </div>
+
+        <div class="p-section-title">The Problem</div>
+        <div class="p-body">The biggest barrier between students and ML is the math. YouTube helps, but you can't ask YouTube a follow-up question. Khan Academy doesn't connect math to ML applications. ChatGPT can explain eigenvectors but doesn't show you <em>where they appear in PCA</em>. There's no interactive tool that explains ML prerequisite math <strong>and immediately shows you why that math matters in an actual model</strong>.</div>
+
+        <div class="p-section-title">Your Solution</div>
+        <div class="p-body">An AI-powered interactive tutor covering linear algebra, calculus, and probability specifically for ML. You type a concept you're struggling with. The tutor explains it three ways: <strong>(1) intuition</strong> (plain English analogy), <strong>(2) formal definition</strong> (the math), and <strong>(3) ML application</strong> (exactly where this appears in a real model). Then it generates a quiz question and gives feedback on your answer.</div>
+
+        <div class="p-section-title">Why It Fits Your Profile Exactly</div>
+        <div class="p-body">You're <strong>in Phase 2 right now</strong>. You understand exactly what it feels like to be stuck on eigenvectors and not know why they matter. The "connect to ML application" feature is your unique insight — no existing tool does this clearly. You'll build this while learning the subject matter it teaches. The README practically writes itself: "I built this because I needed it."</div>
+
+        <div class="p-section-title">Technical Phases</div>
+        <div class="phase-grid">
+          <div class="phase-cell ph-now">
+            <div class="pc-num">PHASE 1 · NOW</div>
+            <div class="pc-title now">Core Tutor</div>
+            <div class="pc-body">Claude API + simple web UI. 20 core ML math concepts pre-loaded (eigenvectors, gradient descent, dot products, chain rule, etc.). Three-way explanation for each. Deploy on GitHub Pages.</div>
+            <div class="pc-when">Required: API calls, HTML/JS</div>
+          </div>
+          <div class="phase-cell">
+            <div class="pc-num">PHASE 2 · SUMMER</div>
+            <div class="pc-title summer">Quiz Mode</div>
+            <div class="pc-body">AI-generated quiz questions per concept, answer feedback, difficulty levels (beginner/intermediate/advanced), concept dependency graph showing what unlocks what.</div>
+            <div class="pc-when">Required: Flask, session handling</div>
+          </div>
+          <div class="phase-cell">
+            <div class="pc-num">PHASE 3 · SOPHOMORE</div>
+            <div class="pc-title soph">Progress Tracking</div>
+            <div class="pc-body">User accounts, mastery tracking per concept (0–100%), spaced repetition scheduling for review, personalized "what to study next" recommendation based on gaps.</div>
+            <div class="pc-when">Required: SQL, spaced repetition algo</div>
+          </div>
+          <div class="phase-cell">
+            <div class="pc-num">PHASE 4 · JUNIOR</div>
+            <div class="pc-title junior">Visual Layer</div>
+            <div class="pc-body">SVG/D3.js interactive visualizations (show a matrix transformation happening in real-time, show gradient descent stepping down a loss curve). The visual version of 3Blue1Brown — interactive.</div>
+            <div class="pc-when">Required: D3.js, linear algebra in code</div>
+          </div>
+        </div>
+
+        <div class="p-section-title">GitHub Structure</div>
+        <div class="gh-tree">
+<span class="dir">mlMathTutor/</span>
+├── <span class="file">README.md</span>  <span class="comment">← "I built the tutor I needed when learning ML math"</span>
+├── <span class="dir">concepts/</span>
+│   └── <span class="file">concepts.json</span>  <span class="comment">← 20+ concepts: intuition, formal, ml_application, quiz</span>
+├── <span class="dir">api/</span>
+│   └── <span class="file">tutor.py</span>  <span class="comment">← Prompt engineering for three-way explanation</span>
+├── <span class="dir">frontend/</span>
+│   ├── <span class="file">index.html</span>
+│   └── <span class="file">quiz.js</span>
+└── <span class="dir">notebooks/</span>
+    └── <span class="file">concept_demos.ipynb</span>  <span class="comment">← Jupyter notebooks showing each concept in code</span>
+        </div>
+
+        <div class="p-bottom">
+          <div>
+            <div class="pb-cell-label">Traction Plan</div>
+            <div class="pb-cell-val">Share in r/learnmachinelearning and the Inspirit AI community. Offer free access to anyone in your Hack Club Slack who's learning ML math. Teachers adopting it for courses = strong evidence of impact.</div>
+          </div>
+          <div>
+            <div class="pb-cell-label">CAC Angle</div>
+            <div class="pb-cell-val">Solid. Educational, AI-powered, serves students. Not the strongest CAC submission but excellent portfolio piece and highly demonstrable.</div>
+          </div>
+          <div>
+            <div class="pb-cell-label">College Essay Line</div>
+            <div class="pb-cell-val green">"I built an AI tutor for ML math while I was still learning ML math — and the process of teaching the machine made me understand it twice as well."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 5 -->
+    <div class="project-card p5">
+      <div class="project-inner">
+        <div class="p-header">
+          <div class="p-title-block">
+            <div class="p-num">PROJECT 05</div>
+            <div class="p-name">Bias Radar</div>
+            <div class="p-tagline">"Read the news. See the full picture."</div>
+          </div>
+          <div class="p-badges">
+            <span class="p-badge impact">Social Impact</span>
+            <span class="p-badge story">Uses Writing Strength</span>
+            <span class="p-badge github">Buildable Now</span>
+          </div>
+        </div>
+
+        <div class="p-section-title">The Problem</div>
+        <div class="p-body">Media bias tools (AllSides, MediaBiasFactCheck) rate <em>sources</em> — not individual articles. The same outlet can publish balanced and deeply slanted pieces. There's no tool that analyzes a <strong>specific article</strong> for political lean, emotional language density, fact-to-opinion ratio, missing perspectives, and available alternative viewpoints — in real time, on demand. People read news that confirms their existing beliefs without realizing it.</div>
+
+        <div class="p-section-title">Your Solution</div>
+        <div class="p-body">A web app (and eventually browser extension) that analyzes any article in seconds. Enter a URL. Get back: <strong>(1) political lean</strong> on a 1–10 scale with explanation, <strong>(2) emotional language percentage</strong> (how much of the article is designed to make you feel rather than think), <strong>(3) opinion vs. fact ratio</strong>, <strong>(4) key missing perspectives</strong> the article doesn't include, and <strong>(5) three articles on the same topic from meaningfully different viewpoints</strong>.</div>
+
+        <div class="p-section-title">Why It Fits Your Profile Exactly</div>
+        <div class="p-body">Your <strong>writing and communication strength</strong> means you understand rhetoric at a level most coders don't — you know what persuasion looks like in text because you study writing. This project is the intersection of language + technology that plays to all four of your strengths. The social impact is clear, the demo is visual and immediate, and teacher adoption for media literacy classes gives you a traction path that doesn't depend on going viral.</div>
+
+        <div class="p-section-title">Technical Phases</div>
+        <div class="phase-grid">
+          <div class="phase-cell ph-now">
+            <div class="pc-num">PHASE 1 · NOW</div>
+            <div class="pc-title now">Python Script MVP</div>
+            <div class="pc-body">Python: input URL → BeautifulSoup scrape → Claude API analysis → structured JSON output → display in HTML. Works in 3 days. Deploy on GitHub Pages with 5 example analyses.</div>
+            <div class="pc-when">Required: Python, BeautifulSoup, API</div>
+          </div>
+          <div class="phase-cell">
+            <div class="pc-num">PHASE 2 · SUMMER</div>
+            <div class="pc-title summer">Web App</div>
+            <div class="pc-body">Flask web app, visual bias meter (CSS gauge), color-coded emotional language highlighting on article text, alternative articles search via News API.</div>
+            <div class="pc-when">Required: Flask, CSS, News API</div>
+          </div>
+          <div class="phase-cell">
+            <div class="pc-num">PHASE 3 · SOPHOMORE</div>
+            <div class="pc-title soph">Browser Extension</div>
+            <div class="pc-body">Chrome extension — one-click analysis of the page you're reading. Sidebar shows bias report without leaving the article. Automatic alerting when emotional language spikes above threshold.</div>
+            <div class="pc-when">Required: Chrome Extension API, JS</div>
+          </div>
+          <div class="phase-cell">
+            <div class="pc-num">PHASE 4 · JUNIOR</div>
+            <div class="pc-title junior">Custom ML Model</div>
+            <div class="pc-body">Fine-tune a classifier on labeled media bias dataset (MBFC data). Replace API calls with local model for key metrics. Publish methodology — potential academic paper. Phase 6 ML applied.</div>
+            <div class="pc-when">Required: Phase 5–6 (fine-tuning)</div>
+          </div>
+        </div>
+
+        <div class="p-section-title">GitHub Structure</div>
+        <div class="gh-tree">
+<span class="dir">biasRadar/</span>
+├── <span class="file">README.md</span>  <span class="comment">← Include 3 real example analyses showing the tool working on major news events</span>
+├── <span class="dir">scraper/</span>
+│   └── <span class="file">article_fetch.py</span>  <span class="comment">← BeautifulSoup scraper + text cleaner</span>
+├── <span class="dir">analyzer/</span>
+│   ├── <span class="file">bias_prompt.py</span>  <span class="comment">← Carefully engineered prompts for balanced analysis</span>
+│   └── <span class="file">metrics.py</span>  <span class="comment">← Emotional language scorer, fact/opinion ratio</span>
+├── <span class="dir">frontend/</span>
+│   └── <span class="file">app.py + templates/</span>
+└── <span class="dir">examples/</span>
+    └── <span class="file">analyzed_articles/</span>  <span class="comment">← Pre-run analyses, shows depth and range</span>
+        </div>
+
+        <div class="p-bottom">
+          <div>
+            <div class="pb-cell-label">Traction Plan</div>
+            <div class="pb-cell-val">Share with your English teacher and civics teacher. Offer it to the school newspaper. Pitch to media literacy organizations and high school journalism programs. Teachers adopting it = real users without needing viral growth.</div>
+          </div>
+          <div>
+            <div class="pb-cell-label">CAC Angle</div>
+            <div class="pb-cell-val">Strong. Clear social impact, technically well-scoped, civic relevance. Second strongest CAC option after CivicLens.</div>
+          </div>
+          <div>
+            <div class="pb-cell-label">College Essay Line</div>
+            <div class="pb-cell-val green">"I built a media literacy tool that's now used in 2 high school journalism classes to teach students how to read beyond the headline."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end project list -->
+
+  <div class="callout indigo">
+    <strong>The two-project strategy:</strong> Build <strong>CivicLens</strong> as your focused CAC submission (start Week 9 of summer, submit October 26). Build <strong>HackFind</strong> or <strong>LearnLadder</strong> as your "always-growing" public project — the one that accumulates users and stars over all four years of high school. By senior year application time, having one project that's been running publicly for 3 years with hundreds of users is more powerful than four projects that were each abandoned after one month.
+  </div>
+</div>
+
+<hr>
+
+<!-- ══════════ FINAL SECTION: NORTH CAROLINA ADVANTAGE ══════════ -->
+<div class="section" id="nc-edge">
+  <div class="section-eyebrow">Local Advantage</div>
+  <div class="section-title">The Research Triangle Edge — Use It</div>
+  <p class="section-desc">Most students in your position are in suburban Ohio or Arizona. You're 15 miles from one of the top tech ecosystems in the country. Here's how to use that specifically.</p>
+
+  <div class="two-col">
+    <div class="tc-cell">
+      <div class="tc-label">Companies Within 30 Miles</div>
+      <div class="tc-body"><ul>
+        <li><strong>IBM Research Triangle Park</strong> — AI/quantum research lab. Cold email researchers there in sophomore year with your GitHub.</li>
+        <li><strong>Red Hat (IBM)</strong> — Open source. They respect developers who contribute publicly.</li>
+        <li><strong>SAS Institute</strong> — Analytics giant. Strong data science internship pipeline.</li>
+        <li><strong>Lenovo US HQ</strong> — AI hardware + software intersection.</li>
+        <li><strong>Cisco</strong> — Network/AI security. Security + AI is a growing specialty.</li>
+        <li><strong>Epic Systems</strong> — Healthcare AI. High-value vertical for ML.</li>
+      </ul></div>
+    </div>
+    <div class="tc-cell">
+      <div class="tc-label">Universities With Research Access</div>
+      <div class="tc-body"><ul>
+        <li><strong>NC State College of Engineering</strong> — 15 miles away. AI/ML research groups. Email professors in sophomore year. Local = higher response rate.</li>
+        <li><strong>Duke AI Lab</strong> — One of the strongest ML research groups on the East Coast. Duke CS faculty are more reachable than MIT/Stanford.</li>
+        <li><strong>UNC Chapel Hill CS</strong> — NLP and computer vision research. Faculty mentorship programs exist.</li>
+        <li><strong>NCSSM (Durham)</strong> — 30 min drive. If you apply after 10th grade and get in, it's a transformational college application credential.</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="callout green">
+    <strong>The cold email strategy:</strong> In sophomore year, once you have 3 real GitHub projects, write a 4-sentence email to a professor whose research interests you. State what you've built, say specifically what about their research excites you, and ask if you can do anything useful for their lab — even remotely. A 10% response rate is normal. One "yes" is all you need. Local is a genuine advantage — NC State professors get fewer cold emails from NC high schoolers than MIT professors get from Boston high schoolers.
+  </div>
+</div>
+
+<footer>
+  <div class="ft-main">Incoming Freshman → AI Founder — Deep Plan + Projects</div>
+  <div class="ft-meta">Companion to Master Reference · Generated June 10, 2026 · Sections 08–12 + 5 Project Blueprints</div>
+</footer>
+
+</body>
+</html>
